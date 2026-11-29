@@ -29,10 +29,10 @@ services:
       - ./proxy/prod/robots.txt:/var/www/robots.txt
       - ./proxy/favicon.ico:/var/www/favicon.ico
       - ./proxy/nginx:/var/log/nginx
-      - app_main-data:/var/www/app_main/static
-      - app1-data:/var/www/app1
-      - app2-data:/var/www/app2/static
-      - app3-data:/var/www/app3/static
+      - app_main-static:/var/www/app_main/static
+      - app1-static:/var/www/app1
+      - app2-static:/var/www/app2/static
+      - app3-static:/var/www/app3/static
     networks:
       - proxy_to_app_main
       - proxy_to_app1
