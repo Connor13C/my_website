@@ -29,10 +29,10 @@ services:
       - ./proxy/prod/robots.txt:/var/www/robots.txt
       - ./proxy/favicon.ico:/var/www/favicon.ico
       - ./proxy/nginx:/var/log/nginx
-      - app_main-data:/var/www
-      - app1-data:/var/www
-      - app2-data:/var/www
-      - app3-data:/var/www
+      - app_main-data:/var/www/app_main/static
+      - app1-data:/var/www/app1
+      - app2-data:/var/www/app2/static
+      - app3-data:/var/www/app3/static
     networks:
       - proxy_to_app_main
       - proxy_to_app1
@@ -61,7 +61,7 @@ services:
       - ./app_main/.env
     volumes:
       - ./app_main:/app
-      - app_main-data:/var/www
+      - app_main-static:/app/static
     networks:
       - proxy_to_app_main
     stop_grace_period: 3m
@@ -74,7 +74,7 @@ services:
       - ./app1/.env
     volumes:
       - ./app1:/app
-      - app1-data:/var/www
+      - app1-static:/var/www
     depends_on:
       db1:
         condition: service_healthy
@@ -167,7 +167,7 @@ services:
       - ./app2/.env
     volumes:
       - ./app2:/app
-      - app2-data:/var/www
+      - app2-static:/app/static
     depends_on:
       db2:
         condition: service_healthy
@@ -255,7 +255,7 @@ services:
       - ./app3/.env
     volumes:
       - ./app3:/app
-      - app3-data:/var/www
+      - app3-static:/app/static
     networks:
       - proxy_to_app3
       - services_for_app3
@@ -333,14 +333,14 @@ services:
     stop_grace_period: 3m
     command: celery --app tasks flower
 volumes:
-  app_main-data:
-  app1-data:
+  app_main-static:
+  app1-static:
   db1-data:
   redis1-data:
-  app2-data:
+  app2-static:
   db2-data:
   redis2-data:
-  app3-data:
+  app3-static:
   db3-data:
   redis3-data:
 networks:
