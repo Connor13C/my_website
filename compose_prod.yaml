@@ -30,7 +30,7 @@ services:
       - ./proxy/favicon.ico:/var/www/favicon.ico
       - ./proxy/nginx:/var/log/nginx
       - app_main-static:/var/www/app_main/static
-      - app1-static:/var/www/app1
+      - app1-static:/var/www/app1/static
       - app2-static:/var/www/app2/static
       - app3-static:/var/www/app3/static
     networks:
@@ -74,7 +74,7 @@ services:
       - ./app1/.env
     volumes:
       - ./app1:/app
-      - app1-static:/var/www
+      - app1-static:/var/www/app1/static
     depends_on:
       db1:
         condition: service_healthy
