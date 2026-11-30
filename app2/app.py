@@ -24,8 +24,9 @@ def create_app():
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1, x_prefix=1)
     app.config.from_object("config")
-    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
-    app.config["JWT_SECRET_KEY"] = os.environ.get("JWT_SECRET_KEY")
+    app.config['SECRET_KEY'] = os.environ['SECRET_KEY']
+    app.config['JWT_SECRET_KEY'] = os.environ['JWT_SECRET_KEY']
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
     app.jinja_env.trim_blocks = True
     app.jinja_env.lstrip_blocks = True
 
@@ -89,8 +90,8 @@ def create_celery():
     app = create_app()
     celery = Celery(
         app.import_name,
-        backend=app.config['RESULT_BACKEND'],
-        broker=app.config['CELERY_BROKER_URL']
+        backend=os.environ['CELERY_RESULT_BACKEND'],
+        broker=os.environ['CELERY_BROKER_URL']
     )
     celery.conf.update(app.config)
 
