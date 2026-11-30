@@ -107,13 +107,22 @@ services:
       start_period: 1s
   redis1:
     restart: unless-stopped
-    image: redis:7
+    image: dhi.io/redis:8.6-alpine
     container_name: redis1
+    env_file:
+      - ./app1/.env
     volumes:
       - redis1-data:/data
     networks:
       - services_for_app1
     stop_grace_period: 3m
+    command: [ "redis-server", "--requirepass", "${REDIS_PASSWORD1}", "--appendonly", "yes" ]
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
   celery-worker1:
     restart: unless-stopped
     build: ./app1
@@ -195,13 +204,22 @@ services:
       start_period: 1s
   redis2:
     restart: unless-stopped
-    image: redis:7
+    image: dhi.io/redis:8.6-alpine
     container_name: redis2
+    env_file:
+      - ./app2/.env
     volumes:
       - redis2-data:/data
     networks:
       - services_for_app2
     stop_grace_period: 3m
+    command: [ "redis-server", "--requirepass", "${REDIS_PASSWORD2}", "--appendonly", "yes" ]
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
   celery-worker2:
     restart: unless-stopped
     build: ./app2
@@ -256,6 +274,9 @@ services:
     volumes:
       - ./app3:/app
       - app3-static:/app/static
+    depends_on:
+      db3:
+        condition: service_healthy
     networks:
       - proxy_to_app3
       - services_for_app3
@@ -280,13 +301,22 @@ services:
       start_period: 1s
   redis3:
     restart: unless-stopped
-    image: redis:7
+    image: dhi.io/redis:8.6-alpine
     container_name: redis3
+    env_file:
+      - ./app3/.env
     volumes:
       - redis3-data:/data
     networks:
       - services_for_app3
     stop_grace_period: 3m
+    command: [ "redis-server", "--requirepass", "${REDIS_PASSWORD3}", "--appendonly", "yes" ]
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
   celery-worker3:
     restart: unless-stopped
     build: ./app3
