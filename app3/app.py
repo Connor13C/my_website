@@ -29,8 +29,8 @@ def create_celery():
     # app = create_app()
     celery = Celery(
         'worker',
-        backend=os.environ.get('CELERY_RESULT_BACKEND'),
-        broker=os.environ.get('CELERY_BROKER_URL')
+        backend=os.environ['CELERY_RESULT_BACKEND'],
+        broker=os.environ['CELERY_BROKER_URL']
     )
     # celery.conf.update(app.config)
     #
