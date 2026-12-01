@@ -151,7 +151,7 @@ services:
     networks:
       - services_for_app1
     stop_grace_period: 3m
-    command: celery --app app1 beat --loglevel=info
+    command: celery --app app1 beat --loglevel=info --schedule=/tmp/celerybeat-schedule
   celery-flower1:
     restart: unless-stopped
     build: ./app1
@@ -248,7 +248,7 @@ services:
     networks:
       - services_for_app2
     stop_grace_period: 3m
-    command: celery --app tasks beat --loglevel=info
+    command: celery --app tasks beat --loglevel=info --schedule=/tmp/celerybeat-schedule
   celery-flower2:
     restart: unless-stopped
     build: ./app2
@@ -345,7 +345,7 @@ services:
     networks:
       - services_for_app3
     stop_grace_period: 3m
-    command: celery --app tasks beat --loglevel=info
+    command: celery --app tasks beat --loglevel=info  --schedule=/tmp/celerybeat-schedule
   celery-flower3:
     restart: unless-stopped
     build: ./app3
