@@ -5,7 +5,7 @@ ENV PYTHONUNBUFFERED 1
 ENV PYTHONDONTWRITEBYTECODE 1
 
 RUN mkdir /app
-RUN mkdir /var/www && chown nonroot /var/www
+RUN mkdir /var/www && chown -R nonroot /var/www
 
 WORKDIR /app
 
