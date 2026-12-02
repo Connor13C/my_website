@@ -30,7 +30,7 @@ services:
       - ./proxy/favicon.ico:/var/www/favicon.ico
       - ./proxy/nginx:/var/log/nginx
       - app_main-static:/var/www/app_main/static:ro
-      - app1-static:/var/www:ro
+      - app1-static:/var/www/app1/static:ro
       - app2-static:/var/www/app2/static:ro
       - app3-static:/var/www/app3/static:ro
     networks:
